@@ -1,0 +1,2 @@
+const cache='bolo-v1';self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(['./','index.html','192.png','512.png','manifest.webmanifest'])))
+self.onfetch=e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))))
